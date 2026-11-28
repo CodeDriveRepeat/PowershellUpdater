@@ -30,8 +30,4 @@ Accept the UAC prompt to continue. The script installs the latest x64 MSI silent
 
 The script itself does not create schedules or send logs to Log Analytics; Azure Automation owns scheduling and can be configured separately for diagnostic forwarding.
 
-## License
-
-See [LICENSE](LICENSE).
-
 [View this repository on GitDiagram](https://gitdiagram.com/CodeDriveRepeat/PowershellUpdater)
