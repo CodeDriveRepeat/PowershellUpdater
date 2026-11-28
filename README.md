@@ -1,33 +1,37 @@
-# PowerShell 7 Updater Runbook
+# PowerShell 7 Updater
 
-This repository contains an Azure Automation Runbook and a standalone PowerShell script for ensuring PowerShell 7 is installed and up-to-date on Windows systems.
+This repository contains a local Windows updater script and a separate script intended to be imported as an Azure Automation PowerShell runbook.
 
 ## Files
 
-### 🔧 powershellupdater.ps1
-This script:
-- Checks the installed version of PowerShell 7.
-- Retrieves the latest release from GitHub.
-- Installs or updates PowerShell 7 silently if needed.
+- `powershellupdater.ps1`: checks the latest PowerShell GitHub release and installs the x64 MSI when the installed version differs. It requests elevation through UAC.
+- `powershellupdaterrunbook.ps1`: performs the same check from an Automation runbook and writes progress to the runbook output stream.
 
-You can run this locally or in a scheduled task.
+Both scripts download and install software. Review the scripts and test on a non-production machine before using them broadly.
 
-### ☁️ powershellupdaterrunbook.ps1
-This script is designed to be used as an **Azure Automation Runbook**.
-It:
-- Logs output to **Log Analytics** (if configured).
-- Supports deployment via Bicep or ARM templates.
-- Can be scheduled to run weekly.
+## Run locally
 
-> You can use the raw URL of `powershellupdaterrunbook.ps1` in your Bicep template to publish it automatically.
+Requirements: Windows, network access to GitHub Releases, and permission to install software.
 
-## Example
+Open Windows PowerShell and run:
 
-You can deploy the runbook using a Bicep file like:
+```powershell
+.powershellupdater.ps1
+```
 
-```bicep
-publishContentLink: {
-  uri: 'https://raw.githubusercontent.com/tomblanchard312/powershellupdater/main/powershellupdaterrunbook.ps1'
-}
+Accept the UAC prompt to continue. The script installs the latest x64 MSI silently and may update the machine-wide PowerShell 7 installation.
+
+## Use with Azure Automation
+
+1. Create an Automation account with a Windows Hybrid Runbook Worker for the target machine. The runbook script reads and updates the worker's local PowerShell installation; a cloud sandbox does not update your workstation.
+2. Import `powershellupdaterrunbook.ps1` as a PowerShell runbook and publish it.
+3. Test it on a worker that can reach GitHub and install MSI packages.
+4. Create and review a schedule in Azure Automation if recurring updates are desired.
+
+The script itself does not create schedules or send logs to Log Analytics; Azure Automation owns scheduling and can be configured separately for diagnostic forwarding.
+
+## License
+
+See [LICENSE](LICENSE).
 
 [View this repository on GitDiagram](https://gitdiagram.com/CodeDriveRepeat/PowershellUpdater)
