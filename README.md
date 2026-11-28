@@ -29,3 +29,5 @@ You can deploy the runbook using a Bicep file like:
 publishContentLink: {
   uri: 'https://raw.githubusercontent.com/tomblanchard312/powershellupdater/main/powershellupdaterrunbook.ps1'
 }
+
+[View this repository on GitDiagram](https://gitdiagram.com/CodeDriveRepeat/PowershellUpdater)
